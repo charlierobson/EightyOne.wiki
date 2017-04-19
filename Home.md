@@ -2,8 +2,6 @@ EightyOne dev wiki
 
 ## WIP V1.3
 
-* files saved using ZXpand emulation are written with read-only flag set
-* disallow edits while the debugger is running and refresh edits as they happen
 * The scroll bar shown in the history window is too far over and so only partial visible.
 * Memory edits not allowed while the debugger is in free running mode.
 * Memory dialog refreshes after an edit.
