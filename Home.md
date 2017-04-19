@@ -12,6 +12,8 @@ EightyOne dev wiki
 * Inclusion of edition 1 ZX81 ROM.
 * Flash Load bug preventing some programs from loading, e.g. Software Farm's Bouncing Bert.
 * Splash screen can be disabled with INI option ShowSplash=0
+* Fixed "Sometimes when you load a ROM the keyboard changes"
+* Warn users when file/memory/snap load/save fails.
 
 ## Outstanding issues
 
@@ -25,13 +27,14 @@ EightyOne dev wiki
 * Lock ups can occur while debugging. This seems to happen after a lot of stepping through code, maybe if the Skip INT/NMI boxes are ticked. The emulator gets into a state where it does not respond to the Run button and only by closing the debugger window will the emulator carry on.
 * When the emulator starts it shows the screen at 200% and then reverts back to 100% (assuming this was the last saved setting). If the emulator straddles the right side of the screen then it can leave artefacts on the screen.
 * The implementation of SPECTRA and Chroma force the display mode such that brightness, contrast and colour cannot be adjusted. In theory this should be allowed but I didn’t fully understand the display drawing mechanism and so went for the simple option of ignoring these options.
-* jonesypeter on SinclairZXWorld reported that he could not save to the desktop when running on Windows 8. I try to repeat this and it worked ok for me. It appears to be some kind of permission issue as he could save to other folders. It would be good if the emulator did not hang if it could not save but instead warned the user.
 * Closing while loading sometimes causes an exception.
-* "Sometimes when you load a ROM the keyboard changes even though I have chosen ZX81 (I consider this a bug)." http://compgroups.net/comp.sys.sinclair/8kb-roms-for-zx81/1228997#sthash.I5aTrNys.dpuf
-* Auto change to ZX80/81 when auto loading .O/.P files
-* When running ZX80, force save to default from .O to .P and vice versa
 * Prevent generation of IF1 output file when configured as non-Spectrum computer.
 * If 'Protect ROM from writes' is unchecked, auto-loading of a ZX80 program will crash the ZX80.
 * If Hardware settings are changed, i.e. machine type, then another tab switched to and changes made then a reset to the new machine does not occur.
+
+## Feature requests
+
+* Auto change to ZX80/81 when auto loading .O/.P files
+* When running ZX80, force save to default from .O to .P and vice versa
 * When displaying the disassembled code would be nice to **see the source line** also. This can be surrogated at least loading the lst file and displaying the string on the right of the address for each address. For complex routines this is really useful! An optional addition would be to highlight in some way when a jump is executed (and flow then go to another address) maybe drawing a little line bettween the previous and actual instruction.
 * **Step over recursive routines**. In this moment it works setting a break on the next instruction, but for a recursive routine this means it will stop not at the (top) level you wanted but at the first exit of the innermost call. As you can imagine if the recursive routine explore a big tree as in my case you cannot manage this manually...
