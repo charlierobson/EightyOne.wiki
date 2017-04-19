@@ -7,4 +7,5 @@ EightyOne dev wiki
 
 ## Fixed in V1.3
 
-* Files saved using ZXpand emulation are written with read-only flag set
+* files saved using ZXpand emulation are written with read-only flag set
+* disallow edits while the debugger is running and refresh edits as they happen
