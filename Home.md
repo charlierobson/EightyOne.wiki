@@ -1,5 +1,5 @@
 Welcome to the EightyOne dev wiki!
 
-V1.2
+* V1.2
 
-Bugs
+* Bugs
