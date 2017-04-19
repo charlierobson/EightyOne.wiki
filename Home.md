@@ -11,7 +11,7 @@ EightyOne dev wiki
 * Enhanced T81 format to tolerate new block types, specifically the <metadata> block introduced by 81-libretro emulator.
 * Inclusion of edition 1 ZX81 ROM.
 * Flash Load bug preventing some programs from loading, e.g. Software Farm's Bouncing Bert.
-
+* Splash screen can be disabled with INI option ShowSplash=0
 
 ## Outstanding issues
 
@@ -26,7 +26,6 @@ EightyOne dev wiki
 * When the emulator starts it shows the screen at 200% and then reverts back to 100% (assuming this was the last saved setting). If the emulator straddles the right side of the screen then it can leave artefacts on the screen.
 * The implementation of SPECTRA and Chroma force the display mode such that brightness, contrast and colour cannot be adjusted. In theory this should be allowed but I didn’t fully understand the display drawing mechanism and so went for the simple option of ignoring these options.
 * jonesypeter on SinclairZXWorld reported that he could not save to the desktop when running on Windows 8. I try to repeat this and it worked ok for me. It appears to be some kind of permission issue as he could save to other folders. It would be good if the emulator did not hang if it could not save but instead warned the user.
-* Allow disabling of the splash screen (the code already supports it so the UI just needs enhancing to expose the feature).
 * Closing while loading sometimes causes an exception.
 * "Sometimes when you load a ROM the keyboard changes even though I have chosen ZX81 (I consider this a bug)." http://compgroups.net/comp.sys.sinclair/8kb-roms-for-zx81/1228997#sthash.I5aTrNys.dpuf
 * Auto change to ZX80/81 when auto loading .O/.P files
