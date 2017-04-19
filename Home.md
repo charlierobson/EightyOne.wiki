@@ -1,5 +1,6 @@
-Welcome to the EightyOne dev wiki!
+EightyOne dev wiki
 
-* V1.2
+## Fixed in V1.3
+* Files saved using ZXpand emulation are written with read-only flag set
 
-* Bugs
+* Outstanding Bugs
