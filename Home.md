@@ -18,7 +18,6 @@ EightyOne dev wiki
 
 ## Outstanding issues
 
-* Set default placement positions of all dialog windows.
 * SuperMicro-FIDE-ZX81 hang-up (after selecting a move, the screen goes black. The program appears to get stuck in a loop.). The issue does not occur on No$zx81. Perhaps caused by a screen update issue or undocumented opcodes not being emulated (which are in use). Beginning to think this is ok but not sure.
 * A Reset does not turn off AY sound if it was playing.
   * **CR - possibly already fixed as unable to reproduce. Is there a test case?**
@@ -34,6 +33,7 @@ EightyOne dev wiki
 
 ## Feature requests
 
+* Set default placement positions of all dialog windows.
 * Auto change to ZX80/81 when auto loading .O/.P files
 * When running ZX80, force save to default from .O to .P and vice versa
 * When displaying the disassembled code would be nice to **see the source line** also. This can be surrogated at least loading the lst file and displaying the string on the right of the address for each address. For complex routines this is really useful! An optional addition would be to highlight in some way when a jump is executed (and flow then go to another address) maybe drawing a little line bettween the previous and actual instruction.
