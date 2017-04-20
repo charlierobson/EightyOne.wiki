@@ -14,11 +14,11 @@ EightyOne dev wiki
 * Splash screen can be disabled with INI option ShowSplash=0
 * Fixed "Sometimes when you load a ROM the keyboard changes"
 * Warn users when file/memory/snap load/save fails.
+* Added 'Gather Windows' option to View menu, centres all open non-modal dialogs.
 
 ## Outstanding issues
 
 * Set default placement positions of all dialog windows.
-* Menu option to force all dialogs to return to their default locations, or maybe make each check and if necessary position itself so that it appears on the available monitors. For example, if using a docked laptop connected to large monitors and dialogs are placed at the extremes, then undocking and reverting to the laptop's built in screen can result in the dialogs be located off-screen. If so then there is no way to drag them back so that they are visible (apart from hacking the configuration .ini file).
 * SuperMicro-FIDE-ZX81 hang-up (after selecting a move, the screen goes black. The program appears to get stuck in a loop.). The issue does not occur on No$zx81. Perhaps caused by a screen update issue or undocumented opcodes not being emulated (which are in use). Beginning to think this is ok but not sure.
 * A Reset does not turn off AY sound if it was playing.
   * **CR - possibly already fixed as unable to reproduce. Is there a test case?**
