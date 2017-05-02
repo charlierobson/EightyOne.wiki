@@ -5,7 +5,7 @@ EightyOne dev wiki
 * The scroll bar shown in the history window is too far over and so only partial visible.
 * Memory edits not allowed while the debugger is in free running mode.
 * Memory dialog refreshes after an edit.
-* Fixed the ZXpand / read only file problem.
+* Fixed the ZXpand / read only file problem - files were saved with r/o set, and would disable the overlay upon load.
 * Changed how ZXpand ROM overlay works, which fixing a few problems with demos.
 * Changed the ZXpand banner text so that people don't assume it's the same as the hardware version.
 * Enhanced T81 format to tolerate new block types, specifically the <metadata> block introduced by 81-libretro emulator.
