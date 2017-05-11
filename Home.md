@@ -55,7 +55,8 @@ EightyOne dev wiki
 * When running ZX80, force save to default from .O to .P and vice versa
 * When displaying the disassembled code would be nice to **see the source line** also. This can be surrogated at least loading the lst file and displaying the string on the right of the address for each address. For complex routines this is really useful! An optional addition would be to highlight in some way when a jump is executed (and flow then go to another address) maybe drawing a little line bettween the previous and actual instruction.
 * **Step over recursive routines**. In this moment it works setting a break on the next instruction, but for a recursive routine this means it will stop not at the (top) level you wanted but at the first exit of the innermost call. As you can imagine if the recursive routine explore a big tree as in my case you cannot manage this manually...
-
+* Debugger window should have 'continuous' mode saved in prefs
+* System vars display?
 
 ## Rejected Items
 
