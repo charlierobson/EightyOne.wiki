@@ -6,7 +6,7 @@ EightyOne dev wiki
 * Memory edits not allowed while the debugger is in free running mode.
 * The Memory window now refreshes after an edit is made.
 * Bug fix to the ZXpand “read only file” problem where the ROM shadow is disabled after loading.
-* Changed how ZXpand ROM overlay works, which fixing a few problems with demos.
+* Changed how ZXpand ROM overlay works, which fixes a few problems with demos.
 * ZXpand banner text changed to "ZXPAND EO x.y" to avoid the user mistaking it for the hardware version.
 * T81 format enhanced to tolerate new block types, specifically the <metadata> block introduced by 81-libretro emulator.
 * Inclusion of edition 1 ZX81 ROM. The default ZX81 ROM is still the edition 2.
@@ -17,7 +17,7 @@ EightyOne dev wiki
 * Improved the performance of the History capture feature under the Debug window.
 * The Memory window now displays offsets numbers as column headings.
 * The Memory window now displayed the address in the status bar when hovering the mouse cursor over the Sinclair characters when in 'Traditional' view mode.
-* Bug fix to locked the “Previous/Next Change” buttons within the status bar of the Memory window when resizing the window using the grip control.
+* Bug fix to lock the “Previous/Next Change” buttons within the status bar of the Memory window when resizing the window using the grip control.
 * Bug fix to the display of the address in Memory Window when in 'Word' view mode.
 * Bug fix to the tape block to a wav file conversion routine that could prevent a valid conversion occurring.
 * Bug fix to the number of T-states assumed per frame for the ZX81 and ZX80.
@@ -33,30 +33,6 @@ EightyOne dev wiki
 * Warn users when file/memory/snap load/save fails.
 * Added 'Gather Windows' option to View menu, centres all open non-modal dialogs.
 
-## Outstanding issues
-
-* SuperMicro-FIDE-ZX81 hang-up (after selecting a move, the screen goes black. The program appears to get stuck in a loop.). The issue does not occur on No$zx81. Perhaps caused by a screen update issue or undocumented opcodes not being emulated (which are in use). Beginning to think this is ok but not sure.
-* A Reset does not turn off AY sound if it was playing.
-  * **CR - possibly already fixed as unable to reproduce. Is there a test case?**
-* T-state count is sometimes incorrect, especially trying to time a video frame (expect 64170, get 63725). The frames counter is reset by the Animation Timer but should be reset upon an OUT ($FF),A.
-* I increased the debug history window to 2000 entries. But on my old PC this makes the emulator run very slowly. Even at the original 1000 entries it was slow. Attempt to rewrite the code to improve performance.
-* Lock ups can occur while debugging. This seems to happen after a lot of stepping through code, maybe if the Skip INT/NMI boxes are ticked. The emulator gets into a state where it does not respond to the Run button and only by closing the debugger window will the emulator carry on.
-* When the emulator starts it shows the screen at 200% and then reverts back to 100% (assuming this was the last saved setting). If the emulator straddles the right side of the screen then it can leave artefacts on the screen.
-* The implementation of SPECTRA and Chroma force the display mode such that brightness, contrast and colour cannot be adjusted. In theory this should be allowed but I didn’t fully understand the display drawing mechanism and so went for the simple option of ignoring these options.
-* Closing while loading sometimes causes an exception.
-* Prevent generation of IF1 output file when configured as non-Spectrum computer.
-* If 'Protect ROM from writes' is unchecked, auto-loading of a ZX80 program will crash the ZX80.
-* If Hardware settings are changed, i.e. machine type, then another tab switched to and changes made then a reset to the new machine does not occur.
-
-## Feature requests
-
-* Set default placement positions of all dialog windows.
-* Auto change to ZX80/81 when auto loading .O/.P files
-* When running ZX80, force save to default from .O to .P and vice versa
-* When displaying the disassembled code would be nice to **see the source line** also. This can be surrogated at least loading the lst file and displaying the string on the right of the address for each address. For complex routines this is really useful! An optional addition would be to highlight in some way when a jump is executed (and flow then go to another address) maybe drawing a little line bettween the previous and actual instruction.
-* **Step over recursive routines**. In this moment it works setting a break on the next instruction, but for a recursive routine this means it will stop not at the (top) level you wanted but at the first exit of the innermost call. As you can imagine if the recursive routine explore a big tree as in my case you cannot manage this manually...
-* Debugger window should have 'continuous' mode saved in prefs
-* System vars display?
 
 ## Rejected Items
 
@@ -66,8 +42,6 @@ EightyOne dev wiki
 ## Outstanding Issues
 
 * The following issue was reported in a discussion group and needs to be checked to determine if it is still applicable: "Sometimes when you load a ROM the keyboard changes even though I have chosen ZX81 (I consider this a bug)". It was reported here: http://compgroups.net/comp.sys.sinclair/8kb-roms-for-zx81/1228997#sthash.I5aTrNys.dpuf
-* ‘jonesypeter’ on the Sinclair ZX World forum reported that he could not save to the desktop when running on Windows 8. I try to repeat this on Windows 8 and it worked ok for me. It appears to be some kind of permission issue as he could successfully save to other folders. The emulator should not hang if it cannot save but instead should present a warning to the user.
-* Add a menu option to force all window dialogs to return to their default locations, or better still make each window check whether it is within the monitor bounds when it gets displayed and to reposition itself so that it becomes visible if required. For example, if using a docked laptop connected to large monitors and window dialogs are placed at extremes, then undocking and reverting to the laptop's built in screen can result in the dialogs be located off-screen. There is then no way to access them to reposition them so that they are visible (apart from editing or deleting the EightyOne.ini configuration file).
 * Add a user interface option to allow disabling of the splash screen (the code already supports it so the UI just needs enhancing to expose the feature, perhaps via an Options dialog).
 * A Reset does not always turn off AY sound if it was playing. This does not always occur and so appears to be an intermittent issue.
 * Timing of video frame updates does not occur accurately. The Animation Timer is used to determine when to update the display but this is not synchronised with when the ZX80/81 display generation. As well as inaccurate emulation, the T-state count shown on the Debug window does not display up to the expected the video frame count (expected to reach 64170 for the ZX81 but only gets up to 63725). The display should be updated and the frames counter reset when a VSync pulse is generated rather than when the Animation Timer fires. However, to accurately detect a VSync pulse requires finding a duration between an IN A,($FE) and OUT ($FF),A that is at least 3 scan lines wide. In theory this could be as low as 2.5 scan line duration but the lowest duration that Chroma supports is 3 scan lines and hence this is also the duration that is generated by “Against The Elements”. Flicker-free games for the ZX80 often produce a longer VSync duration, e.g. up to a duration of 20 scan lines, and compensate for this by reducing the number of visible scan lines by an equivalent amount. However, the worst case display routine so far identified (which many modern TVs do not like) is “QS Defenda” which generates a VSync pulse that spans 50 scan lines, but this is in addition to the normal number of visible scan lines!
@@ -96,6 +70,6 @@ EightyOne dev wiki
 * Allow the user to set the buffer size for the History capture mechanism.
 * The QL emulation appears to be incomplete and non-working. Cesar Hernandez (author of the ZEsarUX emulator) tried to re-use the QL implementation from EightyOne in ZEsarUX but gave up and switched to an alternate 68k emulator stack. He has reported this using this he achieved working basic QL functionality. Consider hiding the QL selection in the Hardware window until the emulation is working to avoid user confusion.
 * When emulating a ZX80 and a border of zero size has been selected, the right hand column of the display straddles off the screen. The ZX80 display is not aligned horizontally to that of the ZX81, which might be technically correct (must be confirmed).  The emulator should take the horizontal shift of the ZX80 into account so that the display is correctly shown.
-* Saving a list of ZX81 programs from the Tape Manager as .T81 format inserts the programs blocks back to back, with a trailing “<Silence>” block. Having a Silence block at the end seems pointless. Determine whether the Silence block can be safely omitted and prevent it being output if so.
+* Saving a list of ZX81 programs from the Tape Manager as .T81 format inserts the programs blocks back to back, with a trailing “Silence” block. Having a Silence block at the end seems pointless. Determine whether the Silence block can be safely omitted and prevent it being output if so.
 * If emulation is paused via the Debug window and the border size is changed then the display becomes blank. Can this be redrawn easily?
 * Selecting a new ROM in the Hardware dialog via the “…” button will cause a reset of the emulator computer after the Hardware dialog is closed. But simply overtyping the ROM file name in the Hardware dialog to another valid file name, e.g. “zx81edition2.rom” to “zx81edition1.rom”, and closing the Hardware dialog will not cause the emulated computer to reset.
