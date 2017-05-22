@@ -73,3 +73,5 @@ EightyOne dev wiki
 * Saving a list of ZX81 programs from the Tape Manager as .T81 format inserts the programs blocks back to back, with a trailing “Silence” block. Having a Silence block at the end seems pointless. Determine whether the Silence block can be safely omitted and prevent it being output if so.
 * If emulation is paused via the Debug window and the border size is changed then the display becomes blank. Can this be redrawn easily?
 * Selecting a new ROM in the Hardware dialog via the “…” button will cause a reset of the emulator computer after the Hardware dialog is closed. But simply overtyping the ROM file name in the Hardware dialog to another valid file name, e.g. “zx81edition2.rom” to “zx81edition1.rom”, and closing the Hardware dialog will not cause the emulated computer to reset.
+* Enhance the disassembler to support the RST 28 floating point calculator.
+ 
