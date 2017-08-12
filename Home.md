@@ -1,8 +1,8 @@
 EightyOne dev wiki
 
-## WIP V1.5
+## WIP V1.7
 
-* ZXpand+ emulation
+
 
 ## Outstanding Issues
 
@@ -15,13 +15,10 @@ EightyOne dev wiki
 * Closing while loading a program is in progress can sometimes cause an exception to be thrown.
 * When double clicking a .O, .P or .P81 file and if EightyOne is configured as the default application to handle such files then EightyOne is launched and will automatically attempt to load the file. However, it would be good if EightyOne identified the intended machine type (for unambiguous file types) and automatically selected it before attempting to perform the load. Loading a program by a drag/drop operation or selection from the Tape or Wave Manager windows should not cause EightyOne to automatically switch machine type.
 * When the machine type is a Spectrum and Interface 1 is enabled and RS232 output configured to a file, each time EightyOne starts up then the RS232 output file is written. Switching to a non-Spectrum machine type will not prevent the RS232 output file being written at start up. A check needs to be added so that the file is only written if a Spectrum machine type is active.
-* If 'Protect ROM writes' is unchecked, auto-loading of a ZX80 program will crash the ZX80. Is this a bug or does the ZX80 ROM really attempt to overwrite itself?
 * If Hardware settings are changed, i.e. machine type, then another tab switched to and changes made then a reset to the new machine does not occur.
 * Allow a program to ‘break’ (just as if it had hit a breakpoint) if ‘Protect ROM writes’ is unchecked and an attempt to write to the ROM occurs.
 * ‘Stefano’ on the Sinclair ZX World forum posted “When displaying the disassembled code would be nice to **see the source line** also. This can be surrogated at least loading the lst file and displaying the string on the right of the address for each address. For complex routines this is really useful! An optional addition would be to highlight in some way when a jump is executed (and flow then go to another address) maybe drawing a little line between the previous and actual instruction”. I am not sure if he is referring to C source lines that he would like to see.
 * ‘Stefano’ on Sinclair ZX World forum posted “**Step over recursive routines**. In this moment it works setting a break on the next instruction, but for a recursive routine this means it will stop not at the (top) level you wanted but at the first exit of the innermost call. As you can imagine if the recursive routine explore a big tree as in my case you cannot manage this manually.”
-* Add a Search facility to the Memory window to allow finding of byte sequences.
-* Hovering over a Sinclair character when in ‘Traditional’ view mode in the Memory window could highlight the corresponding byte value, e.g. by drawing a border around it or by changing its colour, etc.
 * Add support for the Chroma RS232 socket, i.e. similar functionality to that supported for the Interface 1 RS232 socket.
 * Add support for the Spectrum 128’s RS232 socket, i.e. similar functionality to that supported for the Interface 1 RS232 socket.
 * Add emulation of the Spectrum 128/+2 keypad. A window could display a graphic of the keypad and allow clicking on virtual buttons.
@@ -32,7 +29,6 @@ EightyOne dev wiki
 * Enhance the History capture mechanism to omit interrupt routines if ‘Skip NMI’ and ‘Skip INT’ options are ticked.
 * Allow the user to set the buffer size for the History capture mechanism.
 * The QL emulation appears to be incomplete and non-working. Cesar Hernandez (author of the ZEsarUX emulator) tried to re-use the QL implementation from EightyOne in ZEsarUX but gave up and switched to an alternate 68k emulator stack. He has reported this using this he achieved working basic QL functionality. Consider hiding the QL selection in the Hardware window until the emulation is working to avoid user confusion.
-* When emulating a ZX80 and a border of zero size has been selected, the right hand column of the display straddles off the screen. The ZX80 display is not aligned horizontally to that of the ZX81, which might be technically correct (must be confirmed).  The emulator should take the horizontal shift of the ZX80 into account so that the display is correctly shown.
 * Saving a list of ZX81 programs from the Tape Manager as .T81 format inserts the programs blocks back to back, with a trailing “Silence” block. Having a Silence block at the end seems pointless. Determine whether the Silence block can be safely omitted and prevent it being output if so.
 * If emulation is paused via the Debug window and the border size is changed then the display becomes blank. Can this be redrawn easily?
 * Enhance the disassembler to support the RST 28 floating point calculator.
