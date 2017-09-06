@@ -32,5 +32,4 @@ EightyOne dev wiki
 * Saving a list of ZX81 programs from the Tape Manager as .T81 format inserts the programs blocks back to back, with a trailing “Silence” block. Having a Silence block at the end seems pointless. Determine whether the Silence block can be safely omitted and prevent it being output if so.
 * If emulation is paused via the Debug window and the border size is changed then the display becomes blank. Can this be redrawn easily?
 * Enhance the disassembler to support the RST 28 floating point calculator.
-* In "large" frame mode when emulating a Spectrum, a black area appears at the top of the screen. If this represents the vertical sync period then it should be 'above' the screen and so not visible. 
 * Reported by Moggy on Sinclair ZX World forum "When using the H4th/TreeForth ROM if the 'MEM .' command is invoked it reports remaining RAM as 31344 whereas it should be 14976" (http://www.sinclairzxworld.com/viewtopic.php?f=3&t=1781&start=50#p26290)
