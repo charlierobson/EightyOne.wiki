@@ -1,6 +1,6 @@
 EightyOne dev wiki
 
-## WIP V1.7
+## WIP V1.8
 
 
 
@@ -33,3 +33,4 @@ EightyOne dev wiki
 * If emulation is paused via the Debug window and the border size is changed then the display becomes blank. Can this be redrawn easily?
 * Enhance the disassembler to support the RST 28 floating point calculator.
 * Reported by Moggy on Sinclair ZX World forum "When using the H4th/TreeForth ROM if the 'MEM .' command is invoked it reports remaining RAM as 31344 whereas it should be 14976" (http://www.sinclairzxworld.com/viewtopic.php?f=3&t=1781&start=50#p26290)
+* Add drop down lists for ROM selection for machines that were produced with alternate ROM versions, e.g. Spanish and French language versions of the 128 ROMs. The drop down should present a description of the ROM and look up which ROM file this relates to, e.g. "Spectrum+3 Spanish" corresponds to file specp3.spanish.rom.
